@@ -162,20 +162,20 @@ class GoodMoralCertificateController extends Controller
     {
         try {
             $validator = Validator::make($request->all(), [
-                'fullName' => 'required|string|max:255',
+                'full_name' => 'required|string|max:255',
                 'email' => 'required|email|max:255',
                 'phone' => 'required|string|max:20',
                 'address' => 'required|string',
-                'birthDate' => 'required|date|before:today',
+                'birth_date' => 'required|date|before:today',
                 'age' => 'required|integer|min:18|max:150',
                 'sex' => 'required|in:male,female',
-                'civilStatus' => 'required|in:single,married,widowed,divorced,separated',
+                'civil_status' => 'required|in:single,married,widowed,divorced,separated',
                 'barangay' => 'required|string|max:255',
-                'yearsOfResidency' => 'required|integer|min:0',
+                'years_of_residency' => 'required|integer|min:0',
                 'occupation' => 'nullable|string|max:255',
                 'purpose' => 'required|string',
-                'validId' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240',
-                'proofOfResidency' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
+                'valid_id' => 'required|file|mimes:pdf,jpg,jpeg,png|max:10240',
+                'proof_of_residency' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
             ]);
 
             if ($validator->fails()) {
@@ -191,26 +191,26 @@ class GoodMoralCertificateController extends Controller
             $user = $request->user();
 
             // Handle file uploads to public path
-            $validIdPath = $this->uploadFileToPublic($request->file('validId'), 'good-moral-certificates/valid-ids');
+            $validIdPath = $this->uploadFileToPublic($request->file('valid_id'), 'good-moral-certificates/valid-ids');
             
             $proofOfResidencyPath = null;
             if ($request->hasFile('proofOfResidency')) {
-                $proofOfResidencyPath = $this->uploadFileToPublic($request->file('proofOfResidency'), 'good-moral-certificates/proof-of-residency');
+                $proofOfResidencyPath = $this->uploadFileToPublic($request->file('proof_of_residency'), 'good-moral-certificates/proof-of-residency');
             }
 
             // Create certificate
             $certificate = GoodMoralCertificate::create([
                 'user_id' => $user->id,
-                'full_name' => $request->fullName,
+                'full_name' => $request->full_name,
                 'email' => $request->email,
                 'phone' => $request->phone,
                 'address' => $request->address,
-                'birth_date' => $request->birthDate,
+                'birth_date' => $request->birth_date,
                 'age' => $request->age,
                 'sex' => $request->sex,
-                'civil_status' => $request->civilStatus,
+                'civil_status' => $request->civil_status,
                 'barangay' => $request->barangay,
-                'years_of_residency' => $request->yearsOfResidency,
+                'years_of_residency' => $request->years_of_residency,
                 'occupation' => $request->occupation,
                 'purpose' => $request->purpose,
                 'valid_id_path' => $validIdPath,

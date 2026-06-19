@@ -114,7 +114,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/admin/building-permits', [BuildingPermitController::class, 'adminIndex']);
     Route::get('/admin/cedulas', [CedulaController::class, 'adminIndex']);
     Route::get('/admin/health-certificates', [HealthCertificateController::class, 'adminIndex']);
-       
 });
 
 Route::middleware('auth:sanctum')->group(function () {

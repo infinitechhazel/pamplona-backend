@@ -18,12 +18,12 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'fullName' => 'required|string|max:255',
+            'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8',
-            'phoneNumber' => 'required|string|max:20',
+            'phone_number' => 'required|string|max:20',
             'address' => 'required|string|max:500',
-            'votersId' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120', // 5MB max
+            'voters_id' => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120', // 5MB max
         ]);
 
         if ($validator->fails()) {
@@ -37,8 +37,8 @@ class AuthController extends Controller
         try {
             // Handle file upload (save to public path)
             $votersIdPath = null;
-            if ($request->hasFile('votersId')) {
-                $file = $request->file('votersId');
+            if ($request->hasFile('voters_id')) {
+                $file = $request->file('voters_id');
                 $filename = time() . '_' . $file->getClientOriginalName();
                 $destination = public_path('voters_ids');
                 
@@ -52,10 +52,10 @@ class AuthController extends Controller
 
             // Create user
             $user = User::create([
-                'name' => $request->fullName,
+                'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'phone_number' => $request->phoneNumber,
+                'phone_number' => $request->phone_number,
                 'address' => $request->address,
                 'voters_id_path' => $votersIdPath,
                 'status' => 'pending', // Pending verification
