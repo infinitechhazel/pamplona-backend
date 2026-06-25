@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\JsonResponse;  // Add this line
+use Illuminate\Support\Facades\Log;
+
 class ReportController extends Controller
 {
     public function adminIndex(Request $request): JsonResponse
@@ -58,7 +60,7 @@ class ReportController extends Controller
             ]);
 
         } catch (\Exception $e) {
-            \Log::error('Error fetching admin reports: ' . $e->getMessage());
+            Log::error('Error fetching admin reports: ' . $e->getMessage());
             
             return response()->json([
                 'success' => false,
@@ -108,7 +110,7 @@ class ReportController extends Controller
         ]);
 
     } catch (\Exception $e) {
-        \Log::error('Error fetching user reports: ' . $e->getMessage());
+        Log::error('Error fetching user reports: ' . $e->getMessage());
         
         return response()->json([
             'success' => false,
@@ -240,7 +242,7 @@ public function updateStatus(Request $request, $reportId): \Illuminate\Http\Json
         ]);
 
     } catch (\Exception $e) {
-        \Log::error('Error updating report status: ' . $e->getMessage());
+        Log::error('Error updating report status: ' . $e->getMessage());
         
         return response()->json([
             'success' => false,

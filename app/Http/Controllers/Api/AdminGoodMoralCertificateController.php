@@ -1,5 +1,4 @@
 <?php
-// app/Http/Controllers/Admin/AdminGoodMoralCertificateController.php
 
 namespace App\Http\Controllers\Api;
 

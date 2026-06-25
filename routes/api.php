@@ -85,7 +85,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Report Routes
     Route::post('/reports/submit', [ReportController::class, 'submit']);
     Route::get('/reports', [ReportController::class, 'index']);
-      Route::get('/reports/user', [ReportController::class, 'getUserReports']); // ADD THIS LINE
+      Route::get('/reports/user', [ReportController::class, 'getUserReports']); 
     Route::get('/reports/{id}', [ReportController::class, 'show']);
 Route::patch('/admin/reports/{id}/status', [ReportController::class, 'updateStatus']);
 });
@@ -151,7 +151,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
             Route::get('/', [NewsController::class, 'index']);
             Route::post('/', [NewsController::class, 'store']);
             Route::get('/{id}', [NewsController::class, 'show']);
-            Route::post('/{id}', [NewsController::class, 'update']); // POST for FormData
+            Route::post('/{id}', [NewsController::class, 'update']); 
             Route::put('/{id}', [NewsController::class, 'update']);
             Route::delete('/{id}', [NewsController::class, 'destroy']);
         });
